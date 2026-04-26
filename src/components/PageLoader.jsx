@@ -5,7 +5,7 @@ export default function PageLoader() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), 1100)
+    const timer = window.setTimeout(() => setIsLoading(false), 900)
     return () => window.clearTimeout(timer)
   }, [])
 
@@ -14,17 +14,30 @@ export default function PageLoader() {
       {isLoading && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.02 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/95 backdrop-blur-xl"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
+          className="fixed inset-0 z-[99] flex flex-col items-center justify-center gap-6 backdrop-blur-md"
+          style={{ backgroundColor: 'var(--concrete)' }}
         >
-          <div className="glass-panel relative overflow-hidden rounded-full border border-cyan-400/30 px-8 py-4 text-sm font-semibold uppercase tracking-[0.4em] text-cyan-200">
-            <motion.span
-              animate={{ x: ['-20%', '120%'] }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
-            />
-            <span className="relative">Loading Roda</span>
+          <div className="relative flex items-center justify-center">
+            <div className="absolute h-24 w-24 rounded-full border-4 border-dashed animate-spin" style={{ borderColor: 'var(--rust)', animationDuration: '6s' }} />
+            <div className="flex h-16 w-16 items-center justify-center font-display text-2xl font-black shadow-lg rounded-sm" style={{ backgroundColor: 'var(--rust)', color: 'var(--ink)' }}>
+              ARC
+            </div>
+          </div>
+          <div className="text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.4em]" style={{ color: 'var(--brass)' }}>
+              Opening work order · Oxon Hill Hub
+            </p>
+            <div className="mt-2 h-1 w-36 overflow-hidden rounded-full mx-auto" style={{ backgroundColor: 'var(--concrete-dim)' }}>
+              <motion.div
+                className="h-full"
+                style={{ backgroundColor: 'var(--rust)' }}
+                initial={{ width: '0%' }}
+                animate={{ width: '100%' }}
+                transition={{ duration: 0.8, ease: 'easeInOut' }}
+              />
+            </div>
           </div>
         </motion.div>
       )}
