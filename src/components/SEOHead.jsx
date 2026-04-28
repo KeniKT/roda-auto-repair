@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 
 export default function SEOHead({ title, description, path = '/' }) {
-  const canonicalUrl = `https://rodaauto.com${path}`
+  const canonicalUrl = `https://autorepaircenteroxonhill.com${path}`
 
   return (
     <Helmet>
