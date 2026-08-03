@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { ArrowRight, Clock3, MapPin, Phone, MessageCircleMore, Sparkles, Globe2 } from 'lucide-react'
 import { motion } from 'framer-motion'
+import PageLoader from './PageLoader'
 
 const navItems = [
   { to: '/', label: 'Home' },
@@ -12,11 +13,12 @@ const navItems = [
 
 export default function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.22),_transparent_35%),linear-gradient(135deg,#020617_0%,#0f172a_60%,#111827_100%)] text-slate-100">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+    <div className="relative min-h-screen overflow-hidden text-slate-100">
+      <PageLoader />
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B0C10]/75 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-400/10 text-lg font-semibold text-cyan-300">
+          <Link to="/" className="flex items-center gap-3 transition-transform duration-300 hover:-translate-y-0.5">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E5C598]/40 bg-[#5A1827]/20 text-lg font-semibold text-[#E5C598] shadow-[0_0_30px_rgba(122,31,51,0.24)]">
               R
             </div>
             <div>
@@ -30,14 +32,14 @@ export default function Layout({ children }) {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `text-sm font-medium transition ${isActive ? 'text-cyan-300' : 'text-slate-300 hover:text-white'}`
+                  `text-sm font-medium transition-all duration-300 ${isActive ? 'text-cyan-300' : 'text-slate-300 hover:text-white'}`
                 }
               >
                 {item.label}
               </NavLink>
             ))}
           </nav>
-          <Link to="/contact" className="hidden rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/20 md:inline-flex">
+          <Link to="/contact" className="hidden rounded-full border border-[#7B1F33]/50 bg-[#5A1827]/20 px-4 py-2 text-sm font-semibold text-[#E5C598] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7B1F33]/30 md:inline-flex">
             Book pickup
           </Link>
         </div>
@@ -45,7 +47,7 @@ export default function Layout({ children }) {
 
       <main>{children}</main>
 
-      <footer className="border-t border-white/10 bg-slate-950/70">
+      <footer className="border-t border-white/10 bg-[#0B0C10]/90">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr_0.8fr] lg:px-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.35em] text-cyan-400">Roda Auto Repair</p>
@@ -81,9 +83,9 @@ export default function Layout({ children }) {
         initial={{ y: 60, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-cyan-400/20 bg-slate-950/90 p-3 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-[#7B1F33]/40 bg-[#12141A]/95 p-3 backdrop-blur-xl md:hidden"
       >
-        <Link to="/contact" className="flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-4 py-3 text-sm font-semibold text-slate-950">
+        <Link to="/contact" className="flex items-center justify-center gap-2 rounded-full bg-[#7B1F33] px-4 py-3 text-sm font-semibold text-[#f5ecdf] transition-transform duration-300 hover:scale-[1.01]">
           <ArrowRight size={16} /> Book free pickup
         </Link>
       </motion.div>

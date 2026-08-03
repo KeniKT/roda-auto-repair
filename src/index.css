@@ -20,7 +20,19 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #020617;
+  background:
+    radial-gradient(circle at top left, rgba(122, 31, 51, 0.28), transparent 24%),
+    linear-gradient(135deg, #0B0C10 0%, #12141A 45%, #161922 100%);
+  color: #f5ecdf;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 #root {
@@ -34,4 +46,27 @@ body {
 ::selection {
   background: rgba(34, 211, 238, 0.35);
   color: white;
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.hero-backdrop {
+  background-image:
+    linear-gradient(120deg, rgba(91,24,39,0.26), transparent 48%),
+    radial-gradient(circle at top right, rgba(229,197,152,0.16), transparent 30%);
+}
+
+.pattern-surface {
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.text-balance {
+  text-wrap: balance;
 }
